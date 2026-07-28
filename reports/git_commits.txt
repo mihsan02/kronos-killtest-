@@ -1,0 +1,11 @@
+kronos_repository_commit: 67b630e67f6a18c9e9be918d9b4337c960db1e9a
+kronos_repository_url:    https://github.com/shiyu-coder/Kronos.git
+kronos_commit_date_utc:   2026-04-13 12:38:49
+kronos_commit_subject:    Merge pull request #243 from ElhamDevelopmentStudio/fix/batch-dimension-training
+vendor_checkout_status:   clean, unmodified
+
+model_revision:           NOT_RECORDED_EGRESS_BLOCKED
+tokenizer_revision:       NOT_RECORDED_EGRESS_BLOCKED
+
+python_version:           3.11.15
+dependency_lock_sha256:   b0f426fb09b470609c05bff996e2a43687b1cbc301ca0bcde3c1a90c233dd3aa
