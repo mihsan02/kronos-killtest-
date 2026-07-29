@@ -1,14 +1,29 @@
 STATUS: BLOCKED - NO ARTIFACTS HASHED
 
-Neither model was downloaded. huggingface.co:443 is denied by this
-session's egress policy (gateway answers 403 to CONNECT). The default
-HuggingFace cache is empty and no snapshot directory exists, so no
-revision SHA could be read and no artifact could be hashed.
+Neither model was downloaded. Every HuggingFace host required for the
+fetch is denied by this session's egress policy: the gateway answers 403
+to CONNECT before any TLS session is established, so the denial occurs at
+the API host, not on a CDN or xet redirect.
 
-Probed 2026-07-29T13:58:54Z. github.com is reachable from this session;
-huggingface.co, hf-mirror.com and data.binance.vision are not. Per the
-agent-proxy README, policy denials are reported rather than routed
-around, so no mirror or alternate endpoint was attempted.
+Hosts probed 2026-07-29T14:03:50Z - 14:04:03Z, all 403 to CONNECT:
+
+  huggingface.co:443
+  cdn-lfs.huggingface.co:443
+  cdn-lfs-us-1.hf.co:443
+  transfer.xethub.hf.co:443
+  cas-server.xethub.hf.co:443
+
+HF_HUB_DISABLE_XET=1 was not set: it redirects large-file transfer away
+from the xet hosts, but the metadata call to huggingface.co is refused
+first, so disabling xet cannot change the outcome.
+
+github.com remains reachable from this session. hf-mirror.com and
+data.binance.vision are also denied. Per the agent-proxy README, policy
+denials are reported rather than retried or routed around, so no mirror
+or alternate endpoint was attempted.
+
+The default HuggingFace cache does not exist and no snapshot directory
+was created, so no revision SHA could be read and no artifact hashed.
 
 NeoQuasar/Kronos-small
   revision:  NOT_RECORDED_EGRESS_BLOCKED
