@@ -30,12 +30,15 @@ repository_commit_before_results: REPLACE
 registration_author: REPLACE
 independent_reviewer: REPLACE
 
-kronos_repository_commit: REPLACE
+kronos_repository_commit: 67b630e67f6a18c9e9be918d9b4337c960db1e9a
 model_id: NeoQuasar/Kronos-small
 model_revision: REPLACE
 tokenizer_id: NeoQuasar/Kronos-Tokenizer-base
 tokenizer_revision: REPLACE
 adapter_patch_commit: REPLACE
+
+example_data_blob_sha: 37ed89da1dd39adce345694521ea93adc16266bb
+example_data_sha256: aa5efe0121b7cc098db1a169ed38f9878681ef14a93c85d54a618fd073048899
 
 python_version: REPLACE
 dependency_lock_hash: REPLACE
@@ -48,6 +51,8 @@ gpu_model: NONE_OR_REPLACE
 `model_revision` and `tokenizer_revision` are commit SHAs from the model cache, not branch names.
 
 `adapter_patch_commit` records the local path-preserving adapter. The upstream checkout under `vendor/` remains unmodified.
+
+`example_data_*` identify the `examples/data/XSHG_5min_600977.csv` input used by the upstream example. That file was deleted at upstream HEAD in commit `cf9744a` while the example still reads it; the blob is recovered from upstream git history into a scratch directory outside the repository and the example is driven via `PYTHONPATH`, so `vendor/` is never written to.
 
 ---
 
