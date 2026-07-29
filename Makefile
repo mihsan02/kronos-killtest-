@@ -1,4 +1,4 @@
-.PHONY: setup reproduce validate bench probe holdout controls report
+.PHONY: setup reproduce validate bench probe holdout controls report check-vendor
 
 setup:        ## venv, install, pin, record environment
 	@echo "STUB: setup not implemented"
@@ -23,3 +23,6 @@ controls:     ## D first, then B, C, then A
 
 report:       ## assemble reports/, assign classification
 	@echo "STUB: report not implemented"
+
+check-vendor:
+	@test -z "$$(git -C vendor/kronos status --porcelain)" || (echo "VENDOR DIRTY" && exit 1)
